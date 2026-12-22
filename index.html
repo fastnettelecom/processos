@@ -3313,7 +3313,181 @@ html[data-theme="black"] .task-card span[style*="color:#64748b"] { color: #b3c1d
 html[data-theme="black"] .question .bubble { background: #1b3549 !important; color: #a8ddfb !important; border: 1px solid #41627d !important; }
 html[data-theme="black"] .theme-toggle .theme-sun { color: #d7e8f7 !important; }
 
-</style></head><body><a class="skip-link" href="#content">Pular para o conteúdo</a><header><strong>Fastnet Telecom · Guia institucional</strong><h1>Como funcionam os processos no IXC</h1><p>Entenda cada tarefa e escolha o próximo caminho com segurança.</p></header><div class="wrap"><div class="bar"><div class="crumb" id="crumb">Início</div><div class="theme-switch"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mudar para tema Black" aria-pressed="false" title="Alternar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-knob" aria-hidden="true"></span></button></div><button class="btn" id="home">← Início</button></div><div class="layout"><aside class="side"><h3>Escolha o processo</h3><nav id="menu"></nav></aside><main class="content" id="content" aria-live="polite" aria-atomic="false" tabindex="-1"></main></div></div><footer class="footer">Guia de aprendizagem dos processos Fastnet · Use a exploração para entender os caminhos; em caso de dúvida, confirme com a liderança.</footer>
+
+
+/* Guia rápido das O.S. de pós-acompanhamento */
+.post-os-guide {
+  margin: 30px 0 24px;
+}
+.post-os-intro {
+  max-width: 780px;
+  margin: 0 0 16px;
+  color: #52637a;
+}
+.post-os-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.post-os-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(30,50,80,.045);
+}
+.post-os-card h4 {
+  margin: 4px 0 8px;
+  color: var(--navy);
+  font-size: 19px;
+  line-height: 1.2;
+}
+.post-os-card p {
+  margin: 0 0 10px;
+  color: #52637a;
+}
+.post-os-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #34445a;
+}
+.post-os-card li + li {
+  margin-top: 6px;
+}
+.post-os-label {
+  color: #147db7;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.post-os-retention { border-left-color: #b7791f; }
+.post-os-change { border-left-color: #25866b; }
+.post-os-negotiation { border-left-color: #7864c7; }
+.post-os-sales { border-left-color: var(--red); }
+:root[data-theme="black"] .post-os-card {
+  background: var(--surface) !important;
+  color: var(--text-body) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-card);
+}
+:root[data-theme="black"] .post-os-card h4 {
+  color: var(--text-strong) !important;
+}
+:root[data-theme="black"] .post-os-card p,
+:root[data-theme="black"] .post-os-card ul,
+:root[data-theme="black"] .post-os-intro {
+  color: var(--text-muted) !important;
+}
+:root[data-theme="black"] .post-os-label {
+  color: #83c9f3 !important;
+}
+@media (max-width: 700px) {
+  .post-os-grid { grid-template-columns: 1fr; }
+  .post-os-card { padding: 17px; }
+}
+
+
+/* Central de orientação das O.S. de pós */
+.post-help-launch { margin: 18px 0 20px; }
+.post-help-button {
+  width: 100%; display: flex; align-items: center; gap: 18px; text-align: left;
+  padding: 17px 22px; border: 1px solid #c7ddeb; border-radius: 22px;
+  background: linear-gradient(110deg,#fff 0%,#f1f9ff 65%,#fff4f1 100%);
+  color: #172b4d; cursor: pointer; box-shadow: 0 8px 24px rgba(30,50,80,.07);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.post-help-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,50,80,.12); border-color:#8fc7e7; }
+.post-help-art { display:grid; place-items:center; width:74px; height:62px; flex:none; border-radius:17px; background:#e2f3fd; }
+.post-help-art svg { width:70px; height:58px; overflow:visible; }
+.post-person { transform-origin:35px 50px; animation: post-worry 3s ease-in-out infinite; }
+.post-help-copy { display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; }
+.post-help-copy strong { font-size:clamp(18px,2vw,23px); line-height:1.2; letter-spacing:-.025em; }
+.post-help-copy span { font-size:14px; line-height:1.45; color:#53667b; }
+.post-help-cta { display:flex; gap:8px; align-items:center; white-space:nowrap; color:#147db7; font-weight:900; }
+.post-help-cta b { font-size:21px; }
+@keyframes post-worry { 0%,100% { transform:rotate(0); } 35% { transform:rotate(-5deg) translateY(-2px); } 65% { transform:rotate(4deg); } }
+.post-guide-modal { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:18px; background:rgba(8,16,29,.72); backdrop-filter:blur(5px); }
+.post-guide-modal.hide { display:none !important; }
+.post-guide-dialog { width:min(900px,100%); max-height:min(90vh,900px); overflow:auto; background:#f5f8fc; color:#253247; border-radius:26px; box-shadow:0 24px 80px rgba(0,0,0,.35); outline:none; }
+.post-guide-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding:24px 26px 18px; background:linear-gradient(110deg,#a91d1b,#197fbd); color:white; border-radius:26px 26px 0 0; }
+.post-guide-head h2 { color:white; margin:0 0 6px; font-size:clamp(22px,3vw,30px); }
+.post-guide-head p { margin:0; color:#e9f5ff; font-size:14px; }
+.post-guide-close { flex:none; border:1px solid #ffffff70; background:#ffffff20; color:white; border-radius:12px; padding:9px 12px; font:inherit; font-weight:800; cursor:pointer; }
+.post-guide-content { padding:22px 26px 26px; }
+.post-guide-mosaic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.post-guide-tile { text-align:left; min-height:116px; border:1px solid #dbe5ef; border-radius:18px; background:white; color:#253247; padding:17px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:10px; transition:transform .18s,border-color .18s,box-shadow .18s; }
+.post-guide-tile:hover,.post-guide-tile[aria-pressed="true"] { transform:translateY(-2px); border-color:#60b2e0; box-shadow:0 8px 20px #17365312; }
+.post-guide-tile[aria-pressed="true"] { background:#eaf6fd; outline:2px solid #2592d9; outline-offset:1px; }
+.post-guide-tile strong { font-size:16px; line-height:1.25; }
+.post-guide-tile span { font-size:12px; color:#5c6f83; }
+.post-guide-detail { margin-top:18px; border:1px solid #dbe5ef; border-radius:20px; background:white; overflow:hidden; animation:post-detail-in .35s ease both; }
+.post-guide-detail.hide { display:none !important; }
+.post-guide-detail-top { display:flex; align-items:center; gap:14px; padding:18px 20px; background:#eaf5fc; border-bottom:1px solid #dbe5ef; }
+.post-guide-detail-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:15px; background:#fff; color:#147db7; font-size:23px; font-weight:900; flex:none; }
+.post-guide-detail-top h3 { margin:0; color:#172b4d; font-size:20px; line-height:1.2; }
+.post-guide-detail-top p { margin:4px 0 0; color:#53667b; font-size:13px; }
+.post-guide-steps { padding:18px 20px; display:grid; gap:13px; }
+.post-guide-step { display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; align-items:start; animation:post-step-in .35s ease both; }
+.post-guide-step:nth-child(2) { animation-delay:.08s; }
+.post-guide-step:nth-child(3) { animation-delay:.16s; }
+.post-guide-step:nth-child(4) { animation-delay:.24s; }
+.post-guide-step-number { display:grid; place-items:center; width:32px; height:32px; border-radius:11px; background:#dff1fc; color:#147db7; font-size:13px; font-weight:900; }
+.post-guide-step strong { display:block; color:#172b4d; font-size:15px; margin:1px 0 3px; }
+.post-guide-step p { margin:0; color:#53667b; font-size:14px; line-height:1.5; }
+.post-guide-alert { margin:0 20px 18px; padding:13px 15px; border-left:4px solid #d99b35; border-radius:10px; background:#fff6df; color:#604b22; font-size:13px; line-height:1.5; }
+.post-guide-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 20px 20px; }
+.post-guide-footer span { color:#66788b; font-size:12px; }
+.post-guide-back { border:0; border-radius:12px; padding:10px 14px; background:#eaf0f6; color:#253247; font:inherit; font-weight:800; cursor:pointer; }
+@keyframes post-detail-in { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+@keyframes post-step-in { from {opacity:0;transform:translateX(10px)} to {opacity:1;transform:translateX(0)} }
+:root[data-theme="black"] .post-help-button { background:linear-gradient(110deg,#172536,#1a2b3c 65%,#30232a) !important; color:#f1f5fb !important; border-color:#3c536b !important; }
+:root[data-theme="black"] .post-help-copy span { color:#c2d0df !important; }
+:root[data-theme="black"] .post-help-cta { color:#91d5fb !important; }
+:root[data-theme="black"] .post-help-art { background:#20394e !important; }
+:root[data-theme="black"] .post-guide-dialog { background:#101a28 !important; color:#d7e1ee !important; }
+:root[data-theme="black"] .post-guide-content { background:#101a28 !important; }
+:root[data-theme="black"] .post-guide-tile,
+:root[data-theme="black"] .post-guide-detail { background:#172536 !important; color:#e4edf7 !important; border-color:#35475e !important; }
+:root[data-theme="black"] .post-guide-tile strong,
+:root[data-theme="black"] .post-guide-detail-top h3,
+:root[data-theme="black"] .post-guide-step strong { color:#f1f5fb !important; }
+:root[data-theme="black"] .post-guide-tile span,
+:root[data-theme="black"] .post-guide-detail-top p,
+:root[data-theme="black"] .post-guide-step p,
+:root[data-theme="black"] .post-guide-footer span { color:#b9c8d9 !important; }
+:root[data-theme="black"] .post-guide-tile[aria-pressed="true"] { background:#20394e !important; outline-color:#75c8f5 !important; }
+:root[data-theme="black"] .post-guide-detail-top { background:#20394e !important; border-color:#35475e !important; }
+:root[data-theme="black"] .post-guide-detail-icon { background:#172536 !important; color:#91d5fb !important; }
+:root[data-theme="black"] .post-guide-step-number { background:#20394e !important; color:#91d5fb !important; }
+:root[data-theme="black"] .post-guide-alert { background:#382f20 !important; color:#f2dca7 !important; border-color:#c79a45 !important; }
+:root[data-theme="black"] .post-guide-back { background:#263b50 !important; color:#f1f5fb !important; }
+@media(max-width:640px) {
+ .post-help-button { padding:14px; gap:12px; flex-wrap:wrap; }
+ .post-help-art { width:58px; height:54px; }
+ .post-help-art svg { width:58px; height:50px; }
+ .post-help-copy { flex-basis:calc(100% - 80px); }
+ .post-help-cta { margin-left:70px; }
+ .post-guide-modal { padding:8px; }
+ .post-guide-dialog { max-height:94vh; border-radius:20px; }
+ .post-guide-head { padding:19px; border-radius:20px 20px 0 0; }
+ .post-guide-content { padding:16px; }
+ .post-guide-mosaic { grid-template-columns:1fr; gap:9px; }
+ .post-guide-tile { min-height:88px; padding:14px; }
+ .post-guide-footer { padding:0 16px 16px; flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .post-person,.post-guide-detail,.post-guide-step { animation:none !important; }
+ .post-help-button,.post-guide-tile { transition:none !important; }
+}
+</style></head><body><a class="skip-link" href="#content">Pular para o conteúdo</a><header><strong>Fastnet Telecom · Guia institucional</strong><h1>Como funcionam os processos no IXC</h1><p>Entenda cada tarefa e escolha o próximo caminho com segurança.</p></header><div class="wrap"><section class="post-help-launch" aria-label="Ajuda rápida com ordens de pós">
+<button class="post-help-button" id="open-post-guide" type="button" aria-haspopup="dialog" aria-controls="post-guide-modal">
+<span class="post-help-art" aria-hidden="true"><svg viewBox="0 0 90 72"><g class="post-person"><circle cx="35" cy="25" r="13" fill="#f1bd91"/><path d="M21 23q14-21 28 0" fill="#293e58"/><path d="M15 67q2-27 20-27t21 27" fill="#2592d9"/><path d="M27 15 22 5m22 10 5-10" stroke="#f1bd91" stroke-width="4" stroke-linecap="round"/><path d="M58 8h25q5 0 5 5v14q0 5-5 5H70l-7 7v-7h-5q-5 0-5-5V13q0-5 5-5" fill="#fff" stroke="#31536e" stroke-width="2"/><text x="70" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#ab1d19">?</text></g></svg></span>
+<span class="post-help-copy"><strong>O que fazer com o PÓS?</strong><span>Não sabe por onde começar? Escolha o tipo de O.S. e veja o passo a passo, de forma simples.</span></span>
+<span class="post-help-cta">Ver orientações <b aria-hidden="true">→</b></span>
+</button></section><div class="bar"><div class="crumb" id="crumb">Início</div><div class="theme-switch"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mudar para tema Black" aria-pressed="false" title="Alternar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-knob" aria-hidden="true"></span></button></div><button class="btn" id="home">← Início</button></div><div class="layout"><aside class="side"><h3>Escolha o processo</h3><nav id="menu"></nav></aside><main class="content" id="content" aria-live="polite" aria-atomic="false" tabindex="-1"></main></div></div><footer class="footer">Guia de aprendizagem dos processos Fastnet · Use a exploração para entender os caminhos; em caso de dúvida, confirme com a liderança.</footer>
 <script>// Dados operacionais dos processos IXC.
 const DATA = [
     {
@@ -3403,17 +3577,17 @@ const DATA = [
             },
             {
                 "n": 4,
-                "name": "REVISÃO DO SUPORTE",
+                "name": "ANÁLISE DO SUPORTE",
                 "next": 5,
                 "desc": "Depois que a O.S. técnica anterior for finalizada, o Atendimento confere se a visita atendeu à solicitação e se o resultado foi satisfatório. Esta ordem deve ser concluída exatamente três dias após sua abertura, permitindo que o cliente teste a solução. Na revisão, pode ser necessária uma correção técnica, uma providência administrativa, o envio da mensagem de acompanhamento ou a opção de não enviar mensagem.",
-                "action": "REVISÃO DO SUPORTE",
+                "action": "ANÁLISE DO SUPORTE",
                 "sector": "Suporte"
             },
             {
                 "n": 5,
                 "name": "CORREÇÃO TECNICA",
                 "next": 4,
-                "desc": "Abra esta O.S. quando ainda houver uma pendência técnica ou o cliente relatar um problema relacionado ao serviço executado. A equipe de campo realiza o ajuste e, somente depois de finalizar essa O.S., o processo retorna à revisão do suporte.",
+                "desc": "Abra esta O.S. quando ainda houver uma pendência técnica ou o cliente relatar um problema relacionado ao serviço executado. A equipe de campo realiza o ajuste e, somente depois de finalizar essa O.S., o processo retorna à análise do suporte.",
                 "action": "CORREÇÃO TECNICA",
                 "sector": "Suporte"
             },
@@ -3421,7 +3595,7 @@ const DATA = [
                 "n": 5,
                 "name": "CORREÇÃO ADMINISTRATIVA",
                 "next": 4,
-                "desc": "Use quando a pendência depender do Atendimento ou de outra área administrativa, sem exigir nova intervenção técnica no endereço. Após a conclusão dessa O.S., o fluxo retorna à revisão do suporte.",
+                "desc": "Use quando a pendência depender do Atendimento ou de outra área administrativa, sem exigir nova intervenção técnica no endereço. Após a conclusão dessa O.S., o fluxo retorna à análise do suporte.",
                 "action": "CORREÇÃO ADMINISTRATIVA",
                 "sector": "Atendimento"
             },
@@ -3429,7 +3603,7 @@ const DATA = [
                 "n": 5,
                 "name": "ENVIAR MENSAGEM",
                 "next": 6,
-                "desc": "Selecione para disparar a mensagem automática de acompanhamento pelo WhatsApp. Se o cliente confirmar que está tudo certo, a integração registra a interação no IXC. Se pedir ajuda, a solicitação poderá ser direcionada ao atendimento virtual para tratamento e, se necessário, abertura de uma correção. O intervalo de três dias da revisão permite que o cliente experimente a solução antes do contato.",
+                "desc": "Selecione para disparar a mensagem automática de acompanhamento pelo WhatsApp. Se o cliente confirmar que está tudo certo, a integração cria no cadastro do cliente, na aba Atendimentos, um atendimento já finalizado com o assunto “REGISTRO DE INTERAÇÃO”. Se pedir ajuda, não é criado esse registro: a solicitação segue diretamente para o Call Center. O intervalo de três dias da revisão permite que o cliente experimente a solução antes do contato.",
                 "action": "APENAS EXECUTA A PROXIMA TAREFA",
                 "sector": "Atendimento"
             },
@@ -3445,7 +3619,7 @@ const DATA = [
                 "n": 6,
                 "name": "PÓS SUPORTE",
                 "next": 7,
-                "desc": "Esta etapa mantém o caso em acompanhamento por mais três dias após a revisão, completando seis dias desde o início desse período de conferência. Antes de finalizar a O.S., consulte no IXC se houve registro de interação com o assunto “REGISTRO DE INTERAÇÃO”. Se o cliente tiver solicitado ajuda, encaminhe para a correção técnica ou administrativa correspondente. Essa verificação continua necessária mesmo quando foi escolhida a opção NÃO ENVIAR MENSAGEM.",
+                "desc": "Esta etapa mantém o caso em acompanhamento por mais três dias após a revisão, completando seis dias desde o início desse período de conferência. Antes de finalizar a O.S., acesse o cadastro do cliente no IXC, abra a aba Atendimentos e leia a mensagem do atendimento já finalizado com o assunto “REGISTRO DE INTERAÇÃO”, se houver. O conteúdo confirma que o cliente disse que está tudo bem. Se o prazo terminou e não houver registro, confira se o Call Center abriu uma O.S. de correção a partir do PÓS. Se não abriu, isso indica que o cliente não interagiu com a mensagem; finalize o PÓS registrando essa ausência de interação. Quando o cliente pede ajuda, não é criado REGISTRO DE INTERAÇÃO: a solicitação segue diretamente para o Call Center e deve gerar a correção adequada. Essa verificação continua necessária mesmo quando foi escolhida a opção NÃO ENVIAR MENSAGEM.",
                 "action": "PÓS SUPORTE",
                 "sector": "Atendimento"
             },
@@ -3684,7 +3858,7 @@ const DATA = [
                 "n": 10,
                 "name": "ENVIAR MENSAGEM",
                 "next": "FIM",
-                "desc": "Escolha quando a equipe não conseguir falar com o cliente durante a primeira visita preventiva. A integração envia uma mensagem pelo WhatsApp: uma resposta positiva fica registrada no IXC como “REGISTRO DE INTERAÇÃO”; se o cliente pedir ajuda, ele é direcionado ao atendimento virtual. Depois do disparo, este processo se encerra. Se surgir uma nova demanda, abra um processo de suporte.",
+                "desc": "Escolha quando a equipe não conseguir falar com o cliente durante a primeira visita preventiva. A integração envia uma mensagem pelo WhatsApp. Se o cliente confirmar que está tudo bem, é criado no cadastro do cliente, na aba Atendimentos, um atendimento já finalizado com o assunto “REGISTRO DE INTERAÇÃO”. Se pedir ajuda, esse registro não é criado: a solicitação segue diretamente para o Call Center. Depois do disparo, este processo se encerra. Se surgir uma nova demanda, siga o atendimento pelo fluxo apropriado.",
                 "action": "APENAS EXECUTA A PROXIMA TAREFA",
                 "sector": "Atendimento"
             },
@@ -4178,7 +4352,8 @@ function homeView() {
     $('content').innerHTML = `<section class="hero-home"><div class="eyebrow">Aprenda explorando</div><h2>Entenda o processo. Descubra o próximo passo.</h2><p>Escolha uma trilha, conheça cada tarefa e veja quem é responsável por ela. Você não precisa decorar: o guia mostra o caminho.</p><div class="steps-mini"><div class="mini-step"><i>1</i><b>Escolha um processo</b></div><div class="mini-step"><i>2</i><b>Entenda a tarefa</b></div><div class="mini-step"><i>3</i><b>Veja quem faz e o que acontece depois</b></div></div></section>
 <section class="rule-box"><h3>Responsabilidade pelas ordens de serviço</h3><p>O setor indicado na O.S. mostra a quem ela pertence e quem normalmente é responsável por executar aquela atividade.</p><div class="sector-grid"><div class="sector-card"><b>Suporte</b><span>Equipe técnica: técnicos de campo responsáveis por visitas, instalações, retiradas e correções técnicas.</span></div><div class="sector-card"><b>Atendimento</b><span>Atendentes em geral: recepção, call center, operadores de COP e demais pessoas do atendimento.</span></div></div><div class="action-note"><b>Uma regra importante:</b> O.S. do setor Atendimento nunca é finalizada por técnicos. As O.S. do Suporte normalmente são finalizadas pela equipe técnica, mas há situações em que a atendente pode concluí-las porque ela própria realizou a ação — por exemplo, quando o cliente entrega o equipamento na loja. Se ainda faltar uma atividade de campo, o processo pode abrir outra O.S. para o Suporte.</div>
 <div class="example-flow"><div class="example-step"><b>1. RETENÇÃO</b><span>Atendimento tenta evitar o cancelamento e combina a retirada.</span></div><div class="example-arrow">→</div><div class="example-step"><b>2. INÍCIO DA RESCISÃO</b><span>Atendimento confirma os passos necessários para cancelar.</span></div><div class="example-arrow">→</div><div class="example-step"><b>3. RECOLHER E DESATIVAR</b><span>O.S. do Suporte. Mas o cliente leva o equipamento à loja antes da visita: a atendente recebe e pode finalizar essa O.S.</span></div><div class="example-arrow">→</div><div class="example-step"><b>4. DESATIVAÇÃO DO CONTRATO</b><span>Atendimento confere e realiza a desativação do contrato.</span></div><div class="example-arrow">→</div><div class="example-step"><b>5. DESATIVAR CABO</b><span>Se ainda faltar desativar o cabo na CTO, abre-se uma O.S. do Suporte para o técnico ir ao local.</span></div></div></section>
-<h3 class="section-title">Por onde vamos começar?</h3><div class="trail-grid">${DATA.map((p, i) => `<button class="trail" data-i="${i}"><span class="emoji">${icons[i] || '🧭'}</span><b>${p.name}</b><span>${p.tag}</span><span class="go">Explorar →</span></button>`).join('')}</div><details class="dictionary"><summary>Dicionário rápido — palavras dos processos</summary><p>Abra quando encontrar uma expressão que não conhece. Você não precisa decorar tudo de uma vez.</p><div class="glossary">${GLOSSARY.map(([a, b]) => `<div class="term"><b>${a}</b><span>${b}</span></div>`).join('')}</div></details>`;
+<h3 class="section-title">Por onde vamos começar?</h3><div class="trail-grid">${DATA.map((p, i) => `<button class="trail" data-i="${i}"><span class="emoji">${icons[i] || '🧭'}</span><b>${p.name}</b><span>${p.tag}</span><span class="go">Explorar →</span></button>`).join('')}</div>
+<details class="dictionary"><summary>Dicionário rápido — palavras dos processos</summary><p>Abra quando encontrar uma expressão que não conhece. Você não precisa decorar tudo de uma vez.</p><div class="glossary">${GLOSSARY.map(([a, b]) => `<div class="term"><b>${a}</b><span>${b}</span></div>`).join('')}</div></details>`;
     document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => open(+b.dataset.i));
 }
 function scrollToTarget(id) { requestAnimationFrame(() => { const el = $(id); if (!el)
@@ -4422,6 +4597,113 @@ function showTask() {
     } };
     $('process').onclick = () => showProcessOverview(proc);
 }
+
+
+// Ajuda guiada: orientações operacionais das O.S. de PÓS.
+const postGuideData = {
+  support: {
+    title: 'PÓS SUPORTE',
+    subtitle: 'Acompanhamento após o suporte, com atenção ao retorno do cliente.',
+    steps: [
+      ['Entenda a sequência e o prazo', 'Primeiro, o técnico executa e finaliza a O.S. (ela pode vir do processo de Suporte, Mudança ou Upgrade/Downgrade). Depois é aberta a ANÁLISE DO SUPORTE, que deve ser encerrada 3 dias após a abertura. Esses 3 dias dão tempo ao cliente de usar o serviço antes de decidir se envia a mensagem. Após a revisão, começa mais uma janela de 3 dias para aguardar o retorno do cliente.'],
+      ['Abra o cadastro do cliente no IXC', 'Entre na aba Atendimentos, localize o atendimento já finalizado com o assunto REGISTRO DE INTERAÇÃO e leia a mensagem registrada. O texto é a confirmação do cliente de que está tudo bem.'],
+      ['Interprete a mensagem registrada', 'O REGISTRO DE INTERAÇÃO só é criado quando o cliente responde que está tudo bem. A mensagem registrada documenta essa confirmação. Se o cliente pedir ajuda, esse atendimento não é criado.'],
+      ['Se estiver tudo bem, conclua o acompanhamento', 'Encontrou o REGISTRO DE INTERAÇÃO finalizado no cadastro? Isso indica que o cliente confirmou que está tudo certo. Siga a finalização prevista para o PÓS SUPORTE.'],
+      ['Se não houver registro nem O.S. de correção', 'Completado o prazo, se não houver REGISTRO DE INTERAÇÃO e o Call Center não tiver usado a O.S. de PÓS para abrir uma correção adequada, considere que o cliente não interagiu com a mensagem. Finalize o PÓS informando essa ausência de interação.']
+    ],
+    alert: 'O fluxo tem dois períodos de 3 dias: ANÁLISE DO SUPORTE (3 dias desde a abertura, para o cliente usar o serviço e decidir sobre a mensagem) + acompanhamento por mais 3 dias após a revisão. Leia a mensagem do REGISTRO DE INTERAÇÃO quando houver. Se o prazo terminar sem registro e o Call Center não tiver aberto uma O.S. de correção adequada a partir do PÓS, finalize indicando que o cliente não interagiu com a mensagem. Se pedir ajuda, a solicitação segue diretamente para o Call Center e deve ser tratada por lá.'
+  },
+  retention: {
+    title: 'PÓS RETENÇÃO',
+    subtitle: 'Confirme se a tratativa de retenção ficou bem resolvida.',
+    steps: [
+      ['Confira a data de abertura da O.S.', 'Use a data em que o PÓS RETENÇÃO foi aberto como referência para programar o contato.'],
+      ['Ligue um dia depois', 'O contato deve ser realizado no dia seguinte à abertura da O.S., não no mesmo dia.'],
+      ['Faça as perguntas da mensagem de finalização', 'Use as perguntas já indicadas na mensagem de finalização da O.S. para conduzir a ligação e confirmar o resultado da tratativa.'],
+      ['Registre o retorno', 'Anote as respostas e siga a orientação correspondente ao resultado do contato, mantendo o histórico na O.S.']
+    ],
+    alert: 'O roteiro da ligação é o que consta na mensagem de finalização da própria O.S.; não substitua por perguntas genéricas.'
+  },
+  change: {
+    title: 'PÓS MUDANÇA',
+    subtitle: 'Acompanhe a mudança seguindo o padrão do pós-suporte.',
+    steps: [
+      ['A revisão vem antes do PÓS', 'Após a O.S. técnica executada pelo técnico, abre-se a ANÁLISE DO SUPORTE. Ela é encerrada 3 dias após a abertura para dar tempo ao cliente de usar o serviço e avaliar se a mensagem de acompanhamento será enviada. Depois da revisão, aguarde mais 3 dias pelo retorno.'],
+      ['Consulte o cadastro do cliente no IXC', 'Acesse a aba Atendimentos, localize o atendimento finalizado com o assunto REGISTRO DE INTERAÇÃO e leia a mensagem registrada para entender o retorno do cliente.'],
+      ['Confira o significado do registro', 'Ele aparece quando o cliente confirma que está tudo bem; não é gerado quando o cliente solicita ajuda.'],
+      ['Se o cliente confirmou que está tudo certo', 'Siga a finalização padrão do PÓS SUPORTE, usando o registro finalizado como confirmação.'],
+      ['Se o cliente pediu ajuda', 'Não procure um REGISTRO DE INTERAÇÃO: a solicitação segue diretamente para o Call Center e deve ser tratada por lá.']
+    ],
+    alert: 'PÓS MUDANÇA usa o mesmo padrão do PÓS SUPORTE: entre em IXC > cadastro do cliente > Atendimentos, leia a mensagem do REGISTRO DE INTERAÇÃO e confirme o que o cliente respondeu. Se pediu ajuda, o caso segue diretamente para o Call Center.'
+  },
+  negotiation: {
+    title: 'PÓS NEGOCIAÇÃO',
+    subtitle: 'Acompanhe a negociação seguindo o padrão do pós-suporte.',
+    steps: [
+      ['A revisão vem antes do PÓS', 'Após a O.S. técnica executada pelo técnico, abre-se a ANÁLISE DO SUPORTE. Ela é encerrada 3 dias após a abertura para dar tempo ao cliente de usar o serviço e avaliar se a mensagem de acompanhamento será enviada. Depois da revisão, aguarde mais 3 dias pelo retorno.'],
+      ['Consulte o cadastro do cliente no IXC', 'Acesse a aba Atendimentos, localize o atendimento finalizado com o assunto REGISTRO DE INTERAÇÃO e leia a mensagem registrada para entender o retorno do cliente.'],
+      ['Confira o significado do registro', 'Ele aparece quando o cliente confirma que está tudo bem; não é gerado quando o cliente solicita ajuda.'],
+      ['Se o cliente confirmou que está tudo certo', 'Siga a finalização padrão do PÓS SUPORTE, usando o registro finalizado como confirmação.'],
+      ['Se o cliente pediu ajuda', 'Não procure um REGISTRO DE INTERAÇÃO: a solicitação segue diretamente para o Call Center e deve ser tratada por lá.']
+    ],
+    alert: 'PÓS NEGOCIAÇÃO usa o mesmo padrão do PÓS SUPORTE: entre em IXC > cadastro do cliente > Atendimentos, leia a mensagem do REGISTRO DE INTERAÇÃO e confirme o que o cliente respondeu. Se pediu ajuda, o caso segue diretamente para o Call Center.'
+  },
+  sales: {
+    title: 'REVISÃO + PÓS VENDAS',
+    subtitle: 'Valide a instalação ou serviço enquanto a equipe ainda acabou de sair.',
+    steps: [
+      ['Faça o contato o mais rápido possível', 'Ligue assim que possível depois da saída da equipe do endereço. Evite deixar a revisão para muito depois.'],
+      ['Use a mensagem de finalização da equipe como roteiro', 'Valide com o cliente os pontos indicados na mensagem de finalização da O.S. executada pela equipe.'],
+      ['Confirme o resultado do serviço', 'Verifique os itens descritos naquela mensagem e se o cliente confirma que foram realizados corretamente.'],
+      ['Registre o retorno e trate pendências', 'Anote o que o cliente informou. Se algum ponto não estiver correto ou houver necessidade de ajuda, encaminhe para a área responsável.']
+    ],
+    alert: 'A validação deve seguir os pontos que a equipe registrou na mensagem de finalização; não invente um roteiro diferente.'
+  }
+};
+let postGuideLastFocus = null;
+function openPostGuide() {
+  postGuideLastFocus = document.activeElement;
+  let modal = document.getElementById('post-guide-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'post-guide-modal';
+    modal.className = 'post-guide-modal hide';
+    modal.innerHTML = `<section class="post-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="post-guide-title" aria-describedby="post-guide-subtitle" tabindex="-1"><header class="post-guide-head"><div><h2 id="post-guide-title">O que fazer com o PÓS?</h2><p id="post-guide-subtitle">Escolha o tipo de O.S. no mosaico para abrir um passo a passo claro.</p></div><button class="post-guide-close" id="post-guide-close" type="button" aria-label="Fechar orientações">✕ Fechar</button></header><div class="post-guide-content"><div class="post-guide-mosaic" id="post-guide-mosaic"><button class="post-guide-tile" data-post="support" aria-pressed="false"><strong>PÓS SUPORTE</strong><span>Confira a interação e o retorno do cliente</span></button><button class="post-guide-tile" data-post="retention" aria-pressed="false"><strong>PÓS RETENÇÃO</strong><span>Ligue no dia seguinte e faça as perguntas de finalização</span></button><button class="post-guide-tile" data-post="change" aria-pressed="false"><strong>PÓS MUDANÇA</strong><span>Acompanhamento no padrão do pós-suporte</span></button><button class="post-guide-tile" data-post="negotiation" aria-pressed="false"><strong>PÓS NEGOCIAÇÃO</strong><span>Acompanhamento no padrão do pós-suporte</span></button><button class="post-guide-tile" data-post="sales" aria-pressed="false"><strong>REVISÃO + PÓS VENDAS</strong><span>Valide logo após a saída da equipe</span></button></div><section class="post-guide-detail hide" id="post-guide-detail" aria-live="polite" aria-atomic="false"></section></div></section>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#post-guide-close').onclick = closePostGuide;
+    modal.addEventListener('click', e => { if (e.target === modal) closePostGuide(); });
+    modal.querySelectorAll('[data-post]').forEach(tile => tile.addEventListener('click', () => renderPostGuide(tile.dataset.post)));
+  }
+  modal.classList.remove('hide');
+  modal.querySelector('.post-guide-dialog').focus();
+  document.body.style.overflow = 'hidden';
+}
+function renderPostGuide(key) {
+  const data = postGuideData[key];
+  if (!data) return;
+  const modal = document.getElementById('post-guide-modal');
+  modal.querySelectorAll('[data-post]').forEach(tile => tile.setAttribute('aria-pressed', String(tile.dataset.post === key)));
+  const detail = modal.querySelector('#post-guide-detail');
+  detail.classList.remove('hide');
+  detail.innerHTML = `<div class="post-guide-detail-top"><div class="post-guide-detail-icon" aria-hidden="true">✓</div><div><h3>${data.title}</h3><p>${data.subtitle}</p></div></div><div class="post-guide-steps">${data.steps.map((step,i) => `<div class="post-guide-step"><span class="post-guide-step-number">${i+1}</span><div><strong>${step[0]}</strong><p>${step[1]}</p></div></div>`).join('')}</div><div class="post-guide-alert"><strong>Atenção:</strong> ${data.alert}</div><div class="post-guide-footer"><span>Orientação rápida · O.S. de pós</span><button class="post-guide-back" type="button" id="post-guide-back">← Escolher outro PÓS</button></div>`;
+  detail.querySelector('#post-guide-back').onclick = () => { modal.querySelector('#post-guide-mosaic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); modal.querySelector('[data-post]').focus(); };
+  detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  detail.querySelector('h3').setAttribute('tabindex','-1');
+  detail.querySelector('h3').focus({preventScroll:true});
+}
+function closePostGuide() {
+  const modal = document.getElementById('post-guide-modal');
+  if (!modal) return;
+  modal.classList.add('hide');
+  document.body.style.overflow = '';
+  if (postGuideLastFocus && postGuideLastFocus.focus) postGuideLastFocus.focus();
+}
+document.getElementById('open-post-guide').addEventListener('click', openPostGuide);
+document.addEventListener('keydown', e => {
+  const modal = document.getElementById('post-guide-modal');
+  if (modal && !modal.classList.contains('hide') && e.key === 'Escape') { e.preventDefault(); closePostGuide(); }
+});
+
 // Preferência visual do usuário.
 function applyTheme(theme) {
     const normalized = theme === 'black' ? 'black' : 'white';
