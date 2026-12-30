@@ -3595,6 +3595,9 @@ html[data-theme="black"] .theme-toggle .theme-sun { color: #d7e8f7 !important; }
 @keyframes analysis-attention { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .review-art svg *, .analysis-art svg * { animation: none !important; } }
 
+.trail-unavailable { cursor: not-allowed; opacity: .72; border-style: dashed; }
+.trail-unavailable:hover { transform: none; box-shadow: 0 7px 20px rgba(30,50,80,.045); border-color: var(--line); }
+.trail-unavailable .go { color: var(--muted); }
 </style></head><body><a class="skip-link" href="#content">Pular para o conteúdo</a><header><strong>Fastnet Telecom · Guia institucional</strong><h1>Como funcionam os processos no IXC</h1><p>Entenda cada tarefa e escolha o próximo caminho com segurança.</p></header><div class="wrap"><section class="post-help-launch" aria-label="Ajuda rápida com ordens de pós">
 <button class="post-help-button" id="open-post-guide" type="button" aria-haspopup="dialog" aria-controls="post-guide-modal">
 <span class="post-help-art" aria-hidden="true"><svg viewBox="0 0 90 72"><g class="post-person"><circle cx="35" cy="25" r="13" fill="#f1bd91"/><path d="M21 23q14-21 28 0" fill="#293e58"/><path d="M15 67q2-27 20-27t21 27" fill="#2592d9"/><path d="M27 15 22 5m22 10 5-10" stroke="#f1bd91" stroke-width="4" stroke-linecap="round"/><path d="M58 8h25q5 0 5 5v14q0 5-5 5H70l-7 7v-7h-5q-5 0-5-5V13q0-5 5-5" fill="#fff" stroke="#31536e" stroke-width="2"/><text x="70" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#ab1d19">?</text></g></svg></span>
@@ -4188,6 +4191,30 @@ const DATA = [
         ]
     },
     {
+        "name": "Processo de Upgrade e Downgrade",
+        "tag": "Alteração de velocidade ou plano contratado",
+        "about": "Processo ainda não cadastrado no guia.",
+        "tasks": []
+    },
+    {
+        "name": "Processo de Mudança de Endereço",
+        "tag": "Mudança do serviço para outro endereço",
+        "about": "Processo ainda não cadastrado no guia.",
+        "tasks": []
+    },
+    {
+        "name": "Processo de Ativação / Reativação PF",
+        "tag": "Ativação ou reativação de cliente pessoa física",
+        "about": "Processo ainda não cadastrado no guia.",
+        "tasks": []
+    },
+    {
+        "name": "Processo de Ativação / Reativação PJ",
+        "tag": "Ativação ou reativação de cliente pessoa jurídica",
+        "about": "Processo ainda não cadastrado no guia.",
+        "tasks": []
+    },
+    {
         "name": "Processo para Eventos",
         "tag": "Instalações gratuitas e temporárias para eventos ou parcerias",
         "about": "Use este fluxo para registrar a instalação temporária de um serviço gratuito concedido em razão de evento, parceria ou situação semelhante. Na abertura do atendimento no IXC, assunto 88, informe os dados necessários para a instalação e para a retirada ao final: local, datas previstas, responsável no local e demais orientações. As duas ordens iniciais são abertas em paralelo: uma organiza a instalação e a outra lembra a equipe de recolher os equipamentos após o evento.",
@@ -4443,6 +4470,14 @@ const DATA = [
         ]
     }
 ];
+
+// Processos ativos (com tarefas ou início paralelo) aparecem primeiro e recebem numeração.
+// Os processos ainda em preparação ficam agrupados ao final, sem número de trilha.
+DATA.sort((a, b) => {
+    const activeA = Boolean((a.tasks && a.tasks.length) || (a.parallel && a.parallel.length));
+    const activeB = Boolean((b.tasks && b.tasks.length) || (b.parallel && b.parallel.length));
+    return Number(activeB) - Number(activeA);
+});
 ; // Termos usados ao longo do guia.
 const GLOSSARY = [
     ['Atendimento', 'Registro no IXC que documenta o contato, pedido ou situação do cliente. É por meio dele que o processo é iniciado.'],
@@ -4485,7 +4520,7 @@ function homeView() {
     $('content').innerHTML = `<section class="hero-home"><div class="eyebrow">Aprenda explorando</div><h2>Entenda o processo. Descubra o próximo passo.</h2><p>Escolha uma trilha, conheça cada tarefa e veja quem é responsável por ela. Você não precisa decorar: o guia mostra o caminho.</p><div class="steps-mini"><div class="mini-step"><i>1</i><b>Escolha um processo</b></div><div class="mini-step"><i>2</i><b>Entenda a tarefa</b></div><div class="mini-step"><i>3</i><b>Veja quem faz e o que acontece depois</b></div></div></section>
 <section class="rule-box"><h3>Responsabilidade pelas ordens de serviço</h3><p>O setor indicado na O.S. mostra a quem ela pertence e quem normalmente é responsável por executar aquela atividade.</p><div class="sector-grid"><div class="sector-card"><b>Suporte</b><span>Equipe técnica: técnicos de campo responsáveis por visitas, instalações, retiradas e correções técnicas.</span></div><div class="sector-card"><b>Atendimento</b><span>Atendentes em geral: recepção, call center, operadores de COP e demais pessoas do atendimento.</span></div></div><div class="action-note"><b>Uma regra importante:</b> O.S. do setor Atendimento nunca é finalizada por técnicos. As O.S. do Suporte normalmente são finalizadas pela equipe técnica, mas há situações em que a atendente pode concluí-las porque ela própria realizou a ação — por exemplo, quando o cliente entrega o equipamento na loja. Se ainda faltar uma atividade de campo, o processo pode abrir outra O.S. para o Suporte.</div>
 <div class="example-flow"><div class="example-step"><b>1. RETENÇÃO</b><span>Atendimento tenta evitar o cancelamento e combina a retirada.</span></div><div class="example-arrow">→</div><div class="example-step"><b>2. INÍCIO DA RESCISÃO</b><span>Atendimento confirma os passos necessários para cancelar.</span></div><div class="example-arrow">→</div><div class="example-step"><b>3. RECOLHER E DESATIVAR</b><span>O.S. do Suporte. Mas o cliente leva o equipamento à loja antes da visita: a atendente recebe e pode finalizar essa O.S.</span></div><div class="example-arrow">→</div><div class="example-step"><b>4. DESATIVAÇÃO DO CONTRATO</b><span>Atendimento confere e realiza a desativação do contrato.</span></div><div class="example-arrow">→</div><div class="example-step"><b>5. DESATIVAR CABO</b><span>Se ainda faltar desativar o cabo na CTO, abre-se uma O.S. do Suporte para o técnico ir ao local.</span></div></div></section>
-<h3 class="section-title">Por onde vamos começar?</h3><div class="trail-grid">${DATA.map((p, i) => `<button class="trail" data-i="${i}"><span class="emoji">${icons[i] || '🧭'}</span><b>${p.name}</b><span>${p.tag}</span><span class="go">Explorar →</span></button>`).join('')}</div>
+<h3 class="section-title">Por onde vamos começar?</h3><div class="trail-grid">${DATA.map((p, i) => (p.tasks && p.tasks.length || p.parallel && p.parallel.length) ? `<button class="trail" data-i="${i}"><span class="emoji">${icons[i] || '🧭'}</span><b>${p.name}</b><span>${p.tag}</span><span class="go">Explorar →</span></button>` : `<article class="trail trail-unavailable" aria-disabled="true"><span class="emoji">${icons[i] || '🧭'}</span><b>${p.name}</b><span>Conteúdo do processo ainda não cadastrado no guia.</span><span class="go">Em preparação</span></article>`).join('')}</div>
 <details class="dictionary"><summary>Dicionário rápido — palavras dos processos</summary><p>Abra quando encontrar uma expressão que não conhece. Você não precisa decorar tudo de uma vez.</p><div class="glossary">${GLOSSARY.map(([a, b]) => `<div class="term"><b>${a}</b><span>${b}</span></div>`).join('')}</div></details>`;
     document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => open(+b.dataset.i));
 }
