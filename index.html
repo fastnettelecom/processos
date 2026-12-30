@@ -3489,15 +3489,127 @@ html[data-theme="black"] .theme-toggle .theme-sun { color: #d7e8f7 !important; }
  .post-person,.post-guide-detail,.post-guide-step { animation:none !important; }
  .post-help-button,.post-guide-tile { transition:none !important; }
 }
+
+
+/* Refinamento de apresentação: mais respiro, leitura em blocos e menos densidade */
+.wrap { max-width: 1480px; padding-inline: clamp(16px,3vw,36px); }
+.layout { gap: clamp(22px,3vw,38px); }
+.content { min-width: 0; padding-bottom: 38px; }
+.content > * + *, #process-overview > * + *, .task-wrap > * + * { margin-top: 26px; }
+.section-title { margin: 42px 0 14px; }
+.intro, .question-sub { max-width: 760px; line-height: 1.7; }
+.hero-home, .process-hero, .rule-box, .task-card, .parallel, .choice,
+.sector-card, .example-step, .map-stage, .organogram-panel, .scene,
+.flow-step-card, .flow-choice, .flow-secondary, .question, .overview-actions {
+  border-radius: 22px;
+}
+.hero-home, .process-hero, .rule-box, .task-card, .parallel, .organogram-panel {
+  padding: clamp(24px,3vw,36px);
+}
+.trail-grid, .choice-list, .parallel-grid, .sector-grid, .glossary,
+.flow-choices, .flow-parallel-cards { gap: 18px !important; }
+.trail, .choice, .parallel, .sector-card, .example-step, .flow-step-card,
+.flow-choice, .flow-secondary, .map-item, .action-note, .flow-instruction,
+.flow-note, .flow-parallel-note { margin-bottom: 0; }
+.choice { padding: 22px 24px; min-height: 0; }
+.choice strong { line-height: 1.35; }
+.choice .desc { line-height: 1.65; margin-top: 8px; }
+.task-card h3 { margin: 18px 0 14px; }
+.task-card p, .parallel p, .rule-box p, .process-hero p { line-height: 1.75; }
+.task-sector-line { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
+.task-card .btn, .overview-actions .btn { margin-top: 8px; }
+.overview-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:28px; }
+.footer-nav { margin-top: 34px; padding-top: 20px; }
+.post-guide-content, .post-guide-mosaic { gap: 18px; }
+.post-guide-tile { padding: 22px; border-radius: 18px; }
+.post-guide-detail { margin-top: 24px; padding: 26px; border-radius: 20px; }
+.rule-box .sector-grid { margin-top: 20px; }
+.rule-box .action-note { margin-top: 22px; padding: 18px 20px; border-radius: 16px; line-height: 1.7; }
+.flow-dialog, .post-guide-dialog { padding: clamp(20px,3vw,34px); }
+.flow-body { padding: 24px 6px 8px; }
+@media (max-width: 900px) {
+  .wrap { padding-inline: 14px; }
+  .layout { gap: 18px; }
+  .content > * + *, #process-overview > * + *, .task-wrap > * + * { margin-top: 20px; }
+  .hero-home, .process-hero, .rule-box, .task-card, .parallel, .organogram-panel { padding: 22px; }
+  .choice { padding: 18px; }
+}
+
+
+/* Harmonização geral: margens, alinhamento e respiro entre blocos */
+.wrap { padding-inline: clamp(16px, 3vw, 28px); }
+.content { min-width: 0; }
+.content > * { min-width: 0; }
+.section-title { margin: 34px 0 16px; padding-inline: 2px; }
+.intro, .question-sub { max-width: 850px; }
+.question { margin: 30px 0 12px; padding: 0 18px; }
+.question-sub { margin: 0 0 18px; padding: 0 18px; line-height: 1.65; }
+.choice-list { gap: 18px; margin: 0 0 22px; }
+.choice { padding: 22px; min-width: 0; }
+.task-card, .process-hero, .hero-home, .dictionary { margin-bottom: 24px; }
+.task-card { padding: clamp(24px, 4vw, 38px); }
+.task-card h3 { margin: 14px 0 16px; }
+.task-card p { line-height: 1.7; }
+.task-wrap { padding-inline: 8px; }
+.parallel-grid, .trail-grid { gap: 18px; }
+.parallel, .trail { padding: 24px; }
+.start-card { margin: 22px 0; padding: 24px 26px; }
+.glossary { gap: 12px; }
+.term { padding: 16px; }
+.dictionary { padding: 22px 24px; }
+.dictionary p { line-height: 1.65; margin: 12px 0 18px; }
+/* Evita textos e cards colados às bordas em layouts estreitos */
+@media (max-width: 700px) {
+  .wrap { margin: 18px auto; padding-inline: 14px; }
+  .question { padding-inline: 8px; gap: 9px; }
+  .question h3 { font-size: 18px; }
+  .question-sub { padding-inline: 8px; }
+  .choice-list, .trail-grid, .parallel-grid, .glossary, .steps-mini { grid-template-columns: 1fr; gap: 14px; }
+  .choice, .trail, .parallel { padding: 19px; }
+  .task-wrap { padding-inline: 0; }
+  .task-card, .process-hero, .hero-home { padding: 22px; border-radius: 20px; }
+  .start-card { align-items: flex-start; flex-direction: column; padding: 20px; }
+  .footer-nav { flex-wrap: wrap; }
+}
+
+
+/* Animações leves dos ícones ilustrados — SVG permanece embutido no HTML */
+.post-help-art svg { overflow: visible; }
+.review-art svg > g { transform-box: fill-box; transform-origin: center; animation: review-float 3.2s ease-in-out infinite; }
+.review-art svg circle { transform-box: fill-box; transform-origin: center; animation: review-check 2.8s ease-in-out infinite; }
+.review-art svg path:last-child { animation: review-attention 2.4s ease-in-out infinite; }
+.analysis-art svg > g { transform-box: fill-box; transform-origin: center; animation: analysis-float 3s ease-in-out infinite; }
+.analysis-art svg rect { transform-box: fill-box; transform-origin: bottom; animation: analysis-bars 2.5s ease-in-out infinite; }
+.analysis-art svg rect:nth-of-type(2) { animation-delay: .15s; }
+.analysis-art svg rect:nth-of-type(3) { animation-delay: .3s; }
+.analysis-art svg path:last-child { animation: analysis-attention 2.4s ease-in-out infinite; }
+.post-help-button:hover .review-art svg > g,
+.post-help-button:focus-visible .review-art svg > g { animation-duration: 1.6s; }
+.post-help-button:hover .analysis-art svg > g,
+.post-help-button:focus-visible .analysis-art svg > g { animation-duration: 1.6s; }
+@keyframes review-float { 0%,100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-2px) rotate(-1.5deg); } }
+@keyframes review-check { 0%,72%,100% { transform: scale(1); } 82% { transform: scale(1.08); } 90% { transform: scale(.98); } }
+@keyframes review-attention { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes analysis-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes analysis-bars { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.08); } }
+@keyframes analysis-attention { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .review-art svg *, .analysis-art svg * { animation: none !important; } }
+
 </style></head><body><a class="skip-link" href="#content">Pular para o conteúdo</a><header><strong>Fastnet Telecom · Guia institucional</strong><h1>Como funcionam os processos no IXC</h1><p>Entenda cada tarefa e escolha o próximo caminho com segurança.</p></header><div class="wrap"><section class="post-help-launch" aria-label="Ajuda rápida com ordens de pós">
 <button class="post-help-button" id="open-post-guide" type="button" aria-haspopup="dialog" aria-controls="post-guide-modal">
 <span class="post-help-art" aria-hidden="true"><svg viewBox="0 0 90 72"><g class="post-person"><circle cx="35" cy="25" r="13" fill="#f1bd91"/><path d="M21 23q14-21 28 0" fill="#293e58"/><path d="M15 67q2-27 20-27t21 27" fill="#2592d9"/><path d="M27 15 22 5m22 10 5-10" stroke="#f1bd91" stroke-width="4" stroke-linecap="round"/><path d="M58 8h25q5 0 5 5v14q0 5-5 5H70l-7 7v-7h-5q-5 0-5-5V13q0-5 5-5" fill="#fff" stroke="#31536e" stroke-width="2"/><text x="70" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#ab1d19">?</text></g></svg></span>
 <span class="post-help-copy"><strong>O que fazer com o PÓS?</strong><span>Não sabe por onde começar? Escolha o tipo de O.S. e veja o passo a passo, de forma simples.</span></span>
 <span class="post-help-cta">Ver orientações <b aria-hidden="true">→</b></span>
-</button></section><section class="post-help-launch" aria-label="Ajuda rápida com ordens de revisão e análise">
-<button class="post-help-button" id="open-review-analysis-guide" type="button" aria-haspopup="dialog" aria-controls="review-analysis-guide-modal">
-<span class="post-help-art" aria-hidden="true"><svg viewBox="0 0 90 72"><g><rect x="18" y="9" width="48" height="56" rx="7" fill="#fff" stroke="#31536e" stroke-width="2.5"/><path d="M29 24h26M29 35h26M29 46h16" stroke="#9ab5c8" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="51" r="16" fill="#d9f4e7" stroke="#287b5a" stroke-width="2.5"/><path d="m57 51 5 5 11-12" fill="none" stroke="#287b5a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-<span class="post-help-copy"><strong>O que fazer com as O.S. de Revisão e O.S. de Análise?</strong><span>Veja o objetivo de cada ordem e o que conferir antes de finalizá-la.</span></span>
+</button></section><section class="post-help-launch" aria-label="Ajuda rápida com ordens de revisão">
+<button class="post-help-button" id="open-review-guide" type="button" aria-haspopup="dialog" aria-controls="review-guide-modal">
+<span class="post-help-art review-art" aria-hidden="true"><svg viewBox="0 0 90 72" role="img"><g><path d="M25 9h31l13 13v39q0 5-5 5H25q-5 0-5-5V14q0-5 5-5" fill="#173b68"/><path d="M56 9v13h13" fill="#dceeff"/><path d="M31 29h24M31 39h24M31 49h15" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="52" r="16" fill="#2592d9" stroke="#eaf6ff" stroke-width="3"/><path d="m57 52 5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m68 5 4-6m7 13 6-3" stroke="#e9a12b" stroke-width="4" stroke-linecap="round"/></g></svg></span>
+<span class="post-help-copy"><strong>O que fazer com as O.S. de Revisão?</strong><span>Veja o objetivo de cada revisão e o que conferir antes de finalizar.</span></span>
+<span class="post-help-cta">Ver orientações <b aria-hidden="true">→</b></span>
+</button></section>
+<section class="post-help-launch" aria-label="Ajuda rápida com ordens de análise">
+<button class="post-help-button" id="open-analysis-guide" type="button" aria-haspopup="dialog" aria-controls="analysis-guide-modal">
+<span class="post-help-art analysis-art" aria-hidden="true"><svg viewBox="0 0 90 72" role="img"><g><circle cx="37" cy="31" r="24" fill="#eaf5ff" stroke="#173b68" stroke-width="7"/><path d="M54 49 76 68" stroke="#173b68" stroke-width="10" stroke-linecap="round"/><rect x="24" y="33" width="7" height="13" rx="2" fill="#2592d9"/><rect x="35" y="25" width="7" height="21" rx="2" fill="#2592d9"/><rect x="46" y="17" width="7" height="29" rx="2" fill="#2592d9"/><path d="m65 5 2-6m9 12 6-4" stroke="#e52323" stroke-width="4" stroke-linecap="round"/></g></svg></span>
+<span class="post-help-copy"><strong>O que fazer com as O.S. de Análise?</strong><span>Entenda o acompanhamento, os prazos e as providências de cada análise.</span></span>
 <span class="post-help-cta">Ver orientações <b aria-hidden="true">→</b></span>
 </button></section><div class="bar"><div class="crumb" id="crumb">Início</div><div class="theme-switch"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mudar para tema Black" aria-pressed="false" title="Alternar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-knob" aria-hidden="true"></span></button></div><button class="btn" id="home">← Início</button></div><div class="layout"><aside class="side"><h3>Escolha o processo</h3><nav id="menu"></nav></aside><main class="content" id="content" aria-live="polite" aria-atomic="false" tabindex="-1"></main></div></div><footer class="footer">Guia de aprendizagem dos processos Fastnet · Use a exploração para entender os caminhos; em caso de dúvida, confirme com a liderança.</footer>
 <script>// Dados operacionais dos processos IXC.
@@ -3550,10 +3662,18 @@ const DATA = [
             {
                 "n": 2,
                 "name": "VISITA PREVENTIVA",
-                "next": 3,
-                "desc": "Escolha quando o cliente relatar uma dificuldade técnica, mas deixar de responder antes que seja possível organizar uma visita convencional. A equipe irá ao endereço para verificar se a situação persiste e se o cliente ainda precisa de auxílio.",
+                "next": 2,
+                "desc": "Escolha quando o cliente relatar uma dificuldade técnica, mas deixar de responder antes que seja possível organizar uma visita convencional. O objetivo principal é fazer o cliente voltar a responder ao Atendimento. Após a visita, o processo retorna à Avaliação Preliminar para continuar o contato. Se o técnico também resolver a reclamação durante essa visita, use a opção “RESOLVIDO NA VISITA PREVENTIVA” na finalização da Avaliação Preliminar.",
                 "action": "VISITA PREVENTIVA",
                 "sector": "Suporte"
+            },
+            {
+                "n": 2,
+                "name": "RESOLVIDO NA VISITA PREVENTIVA",
+                "next": 4,
+                "desc": "Use somente quando o técnico conseguir fazer o cliente voltar a interagir e, durante a visita preventiva, também resolver a reclamação original. Essa opção pula diretamente da Avaliação Preliminar para a Análise do Suporte.",
+                "action": "APENAS EXECUTA A PROXIMA TAREFA",
+                "sector": "Atendimento"
             },
             {
                 "n": 2,
@@ -4729,7 +4849,7 @@ const reviewAnalysisGuideData = {
     ], alert: 'O objetivo é detectar falhas de cadastro antes que o serviço seja colocado na rua.'
   },
   activation: {
-    title: 'REVISÃO DA ATIVAÇÃO', subtitle: 'Validação final de tudo o que foi feito para ativar o cliente.',
+    title: 'REVISÃO ATIVAÇÃO', subtitle: 'Validação final de tudo o que foi feito para ativar o cliente.',
     steps: [
       ['Revise a configuração do contrato', 'Confira se o contrato e suas configurações foram preenchidos corretamente e correspondem ao que foi vendido e instalado.'],
       ['Valide a execução da ativação', 'Confira se as etapas necessárias foram realizadas corretamente e se o cliente está pronto para utilizar o serviço.'],
@@ -4744,7 +4864,7 @@ const reviewAnalysisGuideData = {
       ['Valide a execução da reativação', 'Confira se as etapas necessárias foram realizadas corretamente e se o serviço voltou a ficar disponível.'],
       ['Confirme a orientação básica ao cliente', 'Verifique se o cliente recebeu as orientações básicas de uso e informações necessárias.'],
       ['Finalize após a conferência', 'Se tudo estiver correto, registre a revisão e finalize a O.S. Caso haja pendência, encaminhe para correção antes de concluir.']
-    ], alert: 'A REVISÃO DA REATIVAÇÃO segue o mesmo princípio da REVISÃO DA ATIVAÇÃO: validar todo o procedimento antes de finalizar.'
+    ], alert: 'A REVISÃO DA REATIVAÇÃO segue o mesmo princípio da REVISÃO ATIVAÇÃO: validar todo o procedimento antes de finalizar.'
   },
   removal: {
     title: 'ANÁLISE DA RETIRADA', subtitle: 'Avalie se a equipe cumpriu as visitas de resgate do equipamento na negativação por inadimplência.',
@@ -4783,38 +4903,48 @@ const reviewAnalysisGuideData = {
   }
 };
 let reviewAnalysisLastFocus = null;
-function openReviewAnalysisGuide() {
+function openReviewAnalysisGuide(kind) {
   reviewAnalysisLastFocus = document.activeElement;
-  let modal = document.getElementById('review-analysis-guide-modal');
+  const isReview = kind === 'review';
+  const allowed = isReview ? ['cadastro','activation','reactivation'] : ['removal','support','suspension','satisfaction'];
+  const title = isReview ? 'O que fazer com as O.S. de Revisão?' : 'O que fazer com as O.S. de Análise?';
+  const subtitle = isReview ? 'Escolha a revisão para conferir o que validar antes de finalizar.' : 'Escolha a análise para entender o acompanhamento e as providências.';
+  const id = isReview ? 'review-guide-modal' : 'analysis-guide-modal';
+  let modal = document.getElementById(id);
   if (!modal) {
-    modal = document.createElement('div'); modal.id = 'review-analysis-guide-modal'; modal.className = 'post-guide-modal hide';
-    modal.innerHTML = `<section class="post-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="review-analysis-guide-title" aria-describedby="review-analysis-guide-subtitle" tabindex="-1"><header class="post-guide-head"><div><h2 id="review-analysis-guide-title">O que fazer com as O.S. de Revisão e Análise?</h2><p id="review-analysis-guide-subtitle">Escolha a O.S. para entender seu objetivo e o que conferir antes de finalizar.</p></div><button class="post-guide-close icon-control" id="review-analysis-guide-close" type="button" aria-label="Fechar orientações" title="Fechar">✕</button></header><div class="post-guide-content"><div class="post-guide-mosaic" id="review-analysis-guide-mosaic"><button class="post-guide-tile" data-review-analysis="cadastro"><strong>REVISÃO DO CADASTRO</strong><span>Confira os dados antes de colocar o serviço na rua</span></button><button class="post-guide-tile" data-review-analysis="activation"><strong>REVISÃO DA ATIVAÇÃO</strong><span>Valide a ativação antes de concluir</span></button><button class="post-guide-tile" data-review-analysis="reactivation"><strong>REVISÃO DA REATIVAÇÃO</strong><span>Confira o procedimento de retorno do cliente</span></button><button class="post-guide-tile" data-review-analysis="removal"><strong>ANÁLISE DA RETIRADA</strong><span>Controle as visitas de resgate do equipamento</span></button><button class="post-guide-tile" data-review-analysis="support"><strong>ANÁLISE DO SUPORTE</strong><span>Acompanhe o período de análise pós-visita</span></button><button class="post-guide-tile" data-review-analysis="suspension"><strong>ANÁLISE DA SUSPENSÃO</strong><span>Controle o prazo e organize a reativação</span></button><button class="post-guide-tile" data-review-analysis="satisfaction"><strong>ANÁLISE DA SATISFAÇÃO</strong><span>Ligue após 15 dias e registre a avaliação</span></button></div><section class="post-guide-detail hide" id="review-analysis-guide-detail" aria-live="polite" aria-atomic="false"></section></div></section>`;
+    modal = document.createElement('div'); modal.id = id; modal.className = 'post-guide-modal hide';
+    modal.innerHTML = `<section class="post-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="${id}-title" aria-describedby="${id}-subtitle" tabindex="-1"><header class="post-guide-head"><div><h2 id="${id}-title">${title}</h2><p id="${id}-subtitle">${subtitle}</p></div><button class="post-guide-close icon-control" type="button" aria-label="Fechar orientações" title="Fechar">✕</button></header><div class="post-guide-content"><div class="post-guide-mosaic" id="${id}-mosaic"></div><section class="post-guide-detail hide" id="${id}-detail" aria-live="polite" aria-atomic="false"></section></div></section>`;
     document.body.appendChild(modal);
-    modal.querySelector('#review-analysis-guide-close').onclick = closeReviewAnalysisGuide;
-    modal.addEventListener('click', e => { if (e.target === modal) closeReviewAnalysisGuide(); });
-    modal.querySelectorAll('[data-review-analysis]').forEach(tile => tile.addEventListener('click', () => renderReviewAnalysisGuide(tile.dataset.reviewAnalysis)));
+    modal.querySelector('.post-guide-close').onclick = () => closeReviewAnalysisGuide(id);
+    modal.addEventListener('click', e => { if (e.target === modal) closeReviewAnalysisGuide(id); });
   }
+  const mosaic = modal.querySelector(`#${id}-mosaic`);
+  mosaic.innerHTML = allowed.map(key => `<button class="post-guide-tile" data-key="${key}"><strong>${reviewAnalysisGuideData[key].title}</strong><span>${reviewAnalysisGuideData[key].subtitle}</span></button>`).join('');
+  mosaic.querySelectorAll('[data-key]').forEach(tile => tile.addEventListener('click', () => renderReviewAnalysisGuide(id, tile.dataset.key)));
   modal.classList.remove('hide'); modal.querySelector('.post-guide-dialog').focus(); document.body.style.overflow = 'hidden';
 }
-function renderReviewAnalysisGuide(key) {
+function renderReviewAnalysisGuide(id, key) {
   const data = reviewAnalysisGuideData[key]; if (!data) return;
-  const modal = document.getElementById('review-analysis-guide-modal');
-  modal.querySelectorAll('[data-review-analysis]').forEach(tile => tile.setAttribute('aria-pressed', String(tile.dataset.reviewAnalysis === key)));
-  const detail = modal.querySelector('#review-analysis-guide-detail'); detail.classList.remove('hide');
-  detail.innerHTML = `<div class="post-guide-detail-top"><div class="post-guide-detail-icon" aria-hidden="true">✓</div><div><h3>${data.title}</h3><p>${data.subtitle}</p></div></div><div class="post-guide-steps">${data.steps.map((step,i) => `<div class="post-guide-step"><span class="post-guide-step-number">${i+1}</span><div><strong>${step[0]}</strong><p>${step[1]}</p></div></div>`).join('')}</div><div class="post-guide-alert"><strong>Atenção:</strong> ${data.alert}</div><div class="post-guide-footer"><span>Orientação rápida · O.S. de revisão e análise</span><button class="post-guide-back icon-control" type="button" id="review-analysis-guide-back" aria-label="Escolher outra O.S." title="Escolher outra O.S.">←</button></div>`;
-  detail.querySelector('#review-analysis-guide-back').onclick = () => { modal.querySelector('#review-analysis-guide-mosaic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); modal.querySelector('[data-review-analysis]').focus(); };
+  const modal = document.getElementById(id);
+  modal.querySelectorAll('[data-key]').forEach(tile => tile.setAttribute('aria-pressed', String(tile.dataset.key === key)));
+  const detail = modal.querySelector(`#${id}-detail`); detail.classList.remove('hide');
+  detail.innerHTML = `<div class="post-guide-detail-top"><div class="post-guide-detail-icon" aria-hidden="true">✓</div><div><h3>${data.title}</h3><p>${data.subtitle}</p></div></div><div class="post-guide-steps">${data.steps.map((step,i) => `<div class="post-guide-step"><span class="post-guide-step-number">${i+1}</span><div><strong>${step[0]}</strong><p>${step[1]}</p></div></div>`).join('')}</div><div class="post-guide-alert"><strong>Atenção:</strong> ${data.alert}</div><div class="post-guide-footer"><span>Orientação rápida · O.S. de ${id.startsWith('review') ? 'revisão' : 'análise'}</span><button class="post-guide-back icon-control" type="button" aria-label="Escolher outra O.S." title="Escolher outra O.S.">←</button></div>`;
+  detail.querySelector('.post-guide-back').onclick = () => { modal.querySelector(`#${id}-mosaic`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); modal.querySelector('[data-key]').focus(); };
   detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   detail.querySelector('h3').setAttribute('tabindex','-1'); detail.querySelector('h3').focus({preventScroll:true});
 }
-function closeReviewAnalysisGuide() {
-  const modal = document.getElementById('review-analysis-guide-modal'); if (!modal) return;
+function closeReviewAnalysisGuide(id) {
+  const modal = document.getElementById(id); if (!modal) return;
   modal.classList.add('hide'); document.body.style.overflow = '';
   if (reviewAnalysisLastFocus && reviewAnalysisLastFocus.focus) reviewAnalysisLastFocus.focus();
 }
-document.getElementById('open-review-analysis-guide').addEventListener('click', openReviewAnalysisGuide);
+document.getElementById('open-review-guide').addEventListener('click', () => openReviewAnalysisGuide('review'));
+document.getElementById('open-analysis-guide').addEventListener('click', () => openReviewAnalysisGuide('analysis'));
 document.addEventListener('keydown', e => {
-  const modal = document.getElementById('review-analysis-guide-modal');
-  if (modal && !modal.classList.contains('hide') && e.key === 'Escape') { e.preventDefault(); closeReviewAnalysisGuide(); }
+  ['review-guide-modal','analysis-guide-modal'].forEach(id => {
+    const modal = document.getElementById(id);
+    if (modal && !modal.classList.contains('hide') && e.key === 'Escape') { e.preventDefault(); closeReviewAnalysisGuide(id); }
+  });
 });
 
 // Preferência visual do usuário.
